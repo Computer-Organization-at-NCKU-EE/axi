@@ -651,7 +651,7 @@ module axi_bus_compare #(
             for (genvar j = 0; j < DataWidth/8; j++) begin : gen_r_partial_mismatch
                 assign r_data_partial_mismatch[j] = fifo_cmp_data_r_a[id].data[8*j+:8] != fifo_cmp_data_r_b[id].data[8*j+:8];
             end
-            
+
             always_comb begin : proc_r_data_mismatch
                 r_data_mismatch = '0;
                 for (int unsigned j = 0; j < DataWidth/8; j++) begin
@@ -687,7 +687,7 @@ module axi_bus_compare #(
             assign w_data_partial_mismatch[j] = fifo_cmp_data_w_a.data[8*j+:8] != fifo_cmp_data_w_b.data[8*j+:8] |
                                                 fifo_cmp_data_w_a.strb[  j   ] != fifo_cmp_data_w_b.strb[  j   ];
         end
-        
+
         always_comb begin : proc_w_data_mismatch
             w_data_mismatch = '0;
             for (int unsigned j = 0; j < DataWidth/8; j++) begin

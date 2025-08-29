@@ -836,10 +836,10 @@ package axi_test;
     endfunction : add_traffic_shaping_with_size
 
     /// Cache-Partition
-    // This function is used to generate a random PatID every time send a 
+    // This function is used to generate a random PatID every time send a
     // burst of R/W requests down to the cache. Therefore, within one test,
-    // its PatID will be fixed and we can call multiple tests to test the 
-    // partition functionalities. 
+    // its PatID will be fixed and we can call multiple tests to test the
+    // partition functionalities.
     function user_t rand_user(input int unsigned user_range, input logic user_rand);
       static logic rand_success;
       automatic user_t user;
@@ -853,7 +853,7 @@ package axi_test;
       return user;
     endfunction
 
-    // Cache-Partition: add user signal as an input 
+    // Cache-Partition: add user signal as an input
     function ax_beat_t new_rand_burst(input logic is_read, input user_t user);
       automatic logic rand_success;
       automatic ax_beat_t ax_beat = new;
@@ -1165,7 +1165,7 @@ package axi_test;
       cnt_sem.put();
     endtask
 
-    // Cache-Partition: add user signal as an input 
+    // Cache-Partition: add user signal as an input
     task send_ars(input int n_reads, input user_t user);
       automatic logic rand_success;
       repeat (n_reads) begin
@@ -1208,7 +1208,7 @@ package axi_test;
       end
     endtask
 
-    // Cache-Partition: add user signal as an input 
+    // Cache-Partition: add user signal as an input
     task create_aws(input int n_writes, input user_t user);
       automatic logic rand_success;
       repeat (n_writes) begin
@@ -1293,7 +1293,7 @@ package axi_test;
       end
     endtask
 
-    // Cache-Partition: add user signal as an input 
+    // Cache-Partition: add user signal as an input
     // Issue n_reads random read and n_writes random write transactions to an address range.
     task run(input int n_reads, input int n_writes);
       automatic logic  ar_done = 1'b0,

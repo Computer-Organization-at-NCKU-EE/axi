@@ -214,7 +214,7 @@ def trace_file(filename, num_bytes):
         i = 0
         for line in trace_file:
             i += 1
-            try: 
+            try:
                 trace_dict = ast.literal_eval(line)
             except:
                 print("dict parsing failed")

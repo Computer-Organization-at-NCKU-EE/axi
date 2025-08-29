@@ -46,9 +46,9 @@ module tb_axi_xbar #(
   /// Enable ATOP generation
   parameter bit          TbEnAtop            = 1'b1,
   /// Enable exclusive accesses
-  parameter bit TbEnExcl                     = 1'b0,   
-  /// Restrict to only unique IDs         
-  parameter bit TbUniqueIds                  = 1'b0       
+  parameter bit TbEnExcl                     = 1'b0,
+  /// Restrict to only unique IDs
+  parameter bit TbUniqueIds                  = 1'b0
 
 );
 

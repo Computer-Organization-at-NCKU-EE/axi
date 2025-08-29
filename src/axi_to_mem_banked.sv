@@ -432,4 +432,3 @@ module axi_to_mem_banked_intf #(
 `endif
 // pragma translate_on
 endmodule
-
