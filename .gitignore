@@ -1,6 +1,7 @@
 .*
 !.clang-format
 !.clangd
+!.pre-commit-config.yaml
 !.git*
 !.ci/
 /.git/
