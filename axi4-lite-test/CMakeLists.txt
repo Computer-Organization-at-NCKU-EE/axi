@@ -16,11 +16,24 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 # find verilator
 find_package(verilator HINTS ${VERILATOR_ROOT})
 set(AXI_SRC_DIR ${CMAKE_SOURCE_DIR}/../src)
+set(AXI_TEST_DIR ${CMAKE_SOURCE_DIR}/../test)
 set(AXI_INC_DIR ${CMAKE_SOURCE_DIR}/../include)
 set(HDL_SRCS
+    ${AXI_SRC_DIR}/cf_math_pkg.sv
+    ${AXI_SRC_DIR}/spill_register.sv
+    ${AXI_SRC_DIR}/fifo.sv
+    ${AXI_SRC_DIR}/counter.sv
+    ${AXI_SRC_DIR}/addr_decode.sv
     ${AXI_SRC_DIR}/axi_pkg.sv
     ${AXI_SRC_DIR}/axi_intf.sv
-    ${AXI_SRC_DIR}/axi_lite_xbar.sv)
+    ${AXI_SRC_DIR}/axi_cut.sv
+    ${AXI_SRC_DIR}/axi_lite_mux.sv
+    ${AXI_SRC_DIR}/axi_lite_demux.sv
+    ${AXI_SRC_DIR}/axi_lite_to_axi.sv
+    ${AXI_SRC_DIR}/axi_lite_regs.sv
+    ${AXI_SRC_DIR}/axi_err_slv.sv
+    ${AXI_SRC_DIR}/axi_lite_xbar.sv
+)
 
 add_executable(verilator_sim sim_main.cpp)
 
@@ -28,7 +41,7 @@ verilate(verilator_sim
          PREFIX VTestbench
          INCLUDE_DIRS ${AXI_INC_DIR}
          TOP_MODULE Testbench
-         VERILATOR_ARGS -Wno-fatal
+         VERILATOR_ARGS -sv -Wno-fatal --timing
          TRACE_FST
-         SOURCES ${HDL_SRCS} Testbench.sv Manager.sv Subordinate.sv
+         SOURCES ${HDL_SRCS} Testbench.sv Halt.sv TextBuffer.sv FakeCore.sv
 )
