@@ -17,8 +17,8 @@ module Top (
         default: '0
     };
     localparam axi_pkg::xbar_rule_32_t [xbar_cfg.NoAddrRules-1:0] AddrMap = '{
-        '{idx: 32'd0, start_addr: 32'hffff_fff8, end_addr: 32'hffff_fffc},
-        '{idx: 32'd1, start_addr: 32'hffff_fffc, end_addr: 32'hffff_ffff}
+        '{idx: 32'd1, start_addr: 32'hffff_fff8, end_addr: 32'hffff_fffc},
+        '{idx: 32'd0, start_addr: 32'hffff_fffc, end_addr: 32'hffff_ffff}
     };
 
     AXI_LITE #(
@@ -61,8 +61,9 @@ module Top (
 endmodule
 
 module Testbench ();
-    logic clk;
-    logic rst;
+    logic   clk;
+    logic   rst;
+    integer cnt;
 
     Top top (
         .clk(clk),
@@ -70,12 +71,19 @@ module Testbench ();
     );
 
     initial begin
+        cnt = 0;
         clk = 0;
         rst = 1;
         #5 rst = 0;
         #5 rst = 1;
-        $finish;
+    end
+
+    initial begin
+        wait (cnt == 1000);
+        $display("Timeout!");
+        $finish(1);
     end
 
     always #5 clk = ~clk;
+    always #10 cnt = cnt + 1;
 endmodule
